@@ -1,0 +1,3 @@
+AI-Powered Mock Interview Assistant server running on http://localhost:5000
+Gemini API configured in env: true
+Health check available at http://localhost:5000/api/health
