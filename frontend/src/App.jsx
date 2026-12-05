@@ -8,8 +8,7 @@ import ApiKeyModal from "./components/ApiKeyModal.jsx";
 import ApiKeyAlert from "./components/ApiKeyAlert.jsx";
 import ConfirmExitModal from "./components/ConfirmExitModal.jsx";
 import InterviewHistoryModal from "./components/InterviewHistoryModal.jsx";
-
-const API_BASE = "http://localhost:5000";
+import { API_BASE } from "./config.js";
 
 export default function App() {
   const [currentStage, setCurrentStage] = useState("select"); // 'select' | 'interview' | 'report'
@@ -101,7 +100,7 @@ export default function App() {
 
   const formatErrorMessage = (err, fallback) => {
     if (err.code === "ERR_NETWORK" || err.message === "Network Error") {
-      return "Unable to reach the backend server at http://localhost:5000. The backend is being re-checked now.";
+      return `Unable to reach the backend server at ${API_BASE}. Please verify the backend service is running.`;
     }
     return err.response?.data?.error || err.message || fallback;
   };

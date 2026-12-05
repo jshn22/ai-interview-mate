@@ -1,8 +1,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { SparklesIcon, XIcon, CheckCircleIcon, AlertTriangleIcon } from "./Icons.jsx";
-
-const API_BASE = "http://localhost:5000";
+import { API_BASE } from "../config.js";
 
 export default function ApiKeyModal({ isOpen, onClose, currentKey, backendHasKey, onSaveKey }) {
   const [keyInput, setKeyInput] = useState(currentKey || "");
